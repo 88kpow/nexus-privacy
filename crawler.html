@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexusEngine-Search crawler</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 720px; margin: 3rem auto; padding: 0 1.25rem; line-height: 1.6; color: #222; }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; }
+  .muted { color: #666; font-size: .9rem; }
+  pre, code { font-family: ui-monospace, Consolas, monospace; background: #f4f4f4; border-radius: 4px; }
+  pre { padding: .75rem 1rem; overflow-x: auto; }
+  code { padding: 0 .25rem; }
+</style>
+</head>
+<body>
+<h1>NexusEngine-Search crawler</h1>
+<p class="muted">About the bot that may appear in your server logs &middot; Last updated 7 December 2026</p>
+
+<p>If you found this page through your logs, you saw a visitor identifying itself as:</p>
+<pre>NexusEngine-Search/1.0 (+https://88kpow.github.io/nexus-privacy/crawler.html; small private research index; obeys robots.txt)</pre>
+
+<h2>What it is</h2>
+<p>NexusEngine-Search is a small, private crawler run by one person on one home computer. It reads public
+pages from a hand-picked list of reference, science, history, health, nature, technology, culture and sport
+websites, and keeps their text in a local search index. That index is used to <strong>fact-check the
+scripts of the owner's own YouTube videos</strong> (the
+<a href="https://www.youtube.com/@nexuschannelent">NexusEnt</a> and
+<a href="https://www.youtube.com/@OdeToANightsSleep">NightsSleep</a> channels): before a video is made, its
+claims are checked against what reliable sites say.</p>
+
+<p>It is not a public search engine. Your pages are not republished, sold or shared with anyone, and they are
+not used to train AI models. Text stays on the owner's computer.</p>
+
+<h2>How it behaves</h2>
+<ul>
+  <li><strong>robots.txt is obeyed</strong>, including <code>Crawl-delay</code> and your sitemaps. It is
+      read again once a day, so a change takes effect within a day.</li>
+  <li><strong>One request at a time</strong> per site, at least one second apart, or longer if your
+      <code>Crawl-delay</code> asks. A site asking for more than 60 seconds between requests is not
+      crawled at all.</li>
+  <li><strong>AI opt-outs are respected.</strong> If your robots.txt shuts out AI crawlers such as GPTBot,
+      ClaudeBot, CCBot, Google-Extended or Applebot-Extended, this crawler stays away from your site
+      as well, even though it doesn't train models.</li>
+  <li><strong>Page-level rules are respected:</strong> <code>noindex</code>, <code>nofollow</code>,
+      <code>none</code> and <code>noai</code> in a robots meta tag or an <code>X-Robots-Tag</code> header,
+      and <code>rel="nofollow"</code> on links.</li>
+  <li><strong>"No" means no.</strong> A site that answers 403, 429 or 503 is left alone for 30 days, and
+      one that keeps timing out for a week. A refused request is never retried straight away.</li>
+  <li>It only fetches web pages (no images, video or downloads), ignores query strings in links (so no
+      endless calendars or filters), and stays on the site it was given. Pages are re-read about once a
+      month to keep facts current.</li>
+  <li>If your site later blocks it in robots.txt or opts out of AI crawlers, everything already collected
+      from your site is deleted.</li>
+  <li>It never queries or scrapes search engines; it only visits sites directly.</li>
+</ul>
+
+<h2>How to block it</h2>
+<p>Add this to your robots.txt. The crawler will stop at its next daily check:</p>
+<pre>User-agent: NexusEngine
+Disallow: /</pre>
+<p>Rules for all crawlers (<code>User-agent: *</code>) apply to it too, and so does blocking AI crawlers,
+as described above.</p>
+
+<h2>Contact</h2>
+<p>For a question, a problem or a removal request, please
+<a href="https://github.com/88kpow/nexus-privacy/issues">open an issue on GitHub</a>. Removal requests
+are honoured: the site goes on the crawler's skip list and its pages are deleted from the index.</p>
+
+<p class="muted">See also the <a href="index.html">privacy policy of the owner's YouTube uploader</a>.</p>
+</body>
+</html>
